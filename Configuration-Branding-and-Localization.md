@@ -3,41 +3,72 @@
 Configuration is stored as JSON in the platform user configuration directory,
 or under `config/settings.json` in portable mode.
 
+## Runtime appearance and identity
+
 | Environment value | Accepted values | Purpose |
 |---|---|---|
-| `APP_NAME` | non-empty text | Product/window identity |
+| `APP_NAME` | non-empty text | Product and window identity |
 | `APP_ICON` | PNG path | Runtime window icon |
 | `APP_THEME` | `system`, `light`, `dark` | Application and Windows caption theme |
 | `APP_LOCALE` | `system`, `en`, `fa` | Application-owned text |
 | `APP_DIRECTION` | `auto`, `ltr`, `rtl` | Widget order and alignment |
-| `APP_PUBLISHER` | optional text | About dialog and Win32 company identity |
-| `APP_COPYRIGHT` | optional text | About dialog and Win32 legal identity |
-| `APP_DESCRIPTION` | optional text | Win32 file description |
-| `APP_ICON_ICO` | ICO path | Build-time Windows executable icon |
-| `APP_EXECUTABLE_NAME` | safe file name | Packaged executable and Win32 identity |
-| `APPLICATION_BRAND` | JSON path | Shared living application-brand document |
+| `APP_PUBLISHER` | optional text | About and Windows company identity |
+| `APP_COPYRIGHT` | optional text | About and Windows legal identity |
 | `PEALAYER_CONFIG_FILE` | JSON path | Explicit isolated/portable settings file |
-| `PEALAYER_WEB_BIND` | IP address | HTTP/WebSocket bind address; defaults to loopback |
+| `PEALAYER_WEB_BIND` | IP address | Pealayer HTTP/WebSocket bind; loopback by default |
 
-The appearance values intentionally match PCController WebUI. Persian selects
-RTL automatically and uses the system UI font first with bundled Vazirmatn as a
-release-safe fallback. Native Persian copy is shaped and reordered at the egui
-presentation boundary while configuration and protocol data remain logical Unicode.
-Language and direction can also be changed at runtime from the Help menu.
+These overrides are implemented on the active PR #25 branch. They are not a
+promise about an older binary. Verify the artifact identity before deployment.
 
-Branding never changes protocol identities or PCController-advertised hardware
-names. The shared branding document uses additive fields and tolerant readers;
-it is a living contract rather than a numbered schema. `applicationName`,
-`companyName`, `fileDescription`, `legalCopyright`, `executableName`, and the
-`APP` entry under `windowsIcons` are consumed by Pealayer. Focused `APP_*`
-values intentionally override those fields for a product-specific build.
+## Build-time branding
 
-Build and validate a branded Windows package with:
+The shared branding document is selected with `APPLICATION_BRAND` or the
+packager's `-Branding` parameter. Its current Pealayer fields are
+`applicationName`, `companyName`, `fileDescription`, `legalCopyright`,
+`executableName`, and the `APP` entry in `windowsIcons`. Focused `APP_*` values
+override shared values for a product-specific build.
+
+| Build value | Purpose |
+|---|---|
+| `APPLICATION_BRAND` | Shared JSON brand document |
+| `APP_NAME` | PE product name and application name |
+| `APP_PUBLISHER` | PE company name |
+| `APP_COPYRIGHT` | PE legal copyright |
+| `APP_DESCRIPTION` | PE file description |
+| `APP_ICON_ICO` | Multi-resolution Windows icon source |
+| `APP_EXECUTABLE_NAME` | Safe extension-free packaged executable name |
 
 ```powershell
-pwsh -File scripts/package-windows.ps1 -Branding path\to\brand.json
+pwsh -File scripts/package-windows.ps1 -Branding C:\path\to\brand.json
 ```
 
-The package manifest records the effective PE identity and artifact hashes.
-The same document is consumed by PCController's
-[branding work](https://github.com/atomicdeploy/PCController/pull/380).
+The build must validate the resulting PE identity and every required icon size,
+not merely copy a differently named executable. Branding never changes protocol
+identity or PCController-advertised hardware names. The brand document is an
+additive living contract, not a numbered schema. Cross-project work is tracked by
+[PCController PR #380](https://github.com/atomicdeploy/PCController/pull/380).
+
+## Themes and Windows chrome
+
+`system` follows the OS preference; `light` and `dark` are explicit overrides.
+The Windows caption is expected to match the selected application theme through
+supported DWM attributes. Theme correctness must be checked in the packaged
+binary, not only in a development viewport.
+
+## Persian and RTL
+
+Persian selects RTL automatically. The target font order is system UI first with
+bundled Vazirmatn as a release-safe fallback. Application-owned text is
+translated. Board, relay, effect, macro, media, and user-supplied names remain
+verbatim.
+
+egui does not make logical Unicode visually correct by itself. Persian text must
+be shaped and reordered at the final presentation boundary so joined letters,
+mixed Persian/Latin labels, punctuation, and digits render correctly while
+stored configuration and protocol values remain logical Unicode. Do not reshape
+text twice or mutate authoritative names in the data model.
+
+Persian shaping and comprehensive UI translation remain under active acceptance
+in [Pealayer #28](https://github.com/ToghrolTP/pealayer/issues/28). The first FA
+capture showed separated/reversed letters, so no Persian screenshot should be
+published until a new packaged build passes visual review.
