@@ -4,7 +4,7 @@ The authoritative board/host and host/host contract belongs to PCController.
 Do not copy protocol tables into this Wiki: duplicated tables drift.
 
 - [Protocol and routing authority](https://github.com/atomicdeploy/PCController/issues/366)
-- [Generated compatibility baseline](https://github.com/atomicdeploy/PCController/issues/377)
+- [Living COBS/TLV feature baseline](https://github.com/atomicdeploy/PCController/issues/377)
 - [JSON/CBOR representations](https://github.com/atomicdeploy/PCController/issues/378)
 - [Embeddable host API](https://github.com/atomicdeploy/PCController/issues/372)
 - [Native local IPC](https://github.com/atomicdeploy/PCController/issues/373)
