@@ -17,7 +17,7 @@ target without presenting active work as shipped.
 | Dynamic hardware/effect catalogs and truthful monitor/control state | Active | [Pealayer #29](https://github.com/ToghrolTP/pealayer/issues/29) |
 | Persian RTL, shaping, dialogs, icons, and theme polish | Active | [Pealayer #28](https://github.com/ToghrolTP/pealayer/issues/28) |
 | Embedded PCController and OS-native controller IPC | Planned/in progress | [Pealayer #32](https://github.com/ToghrolTP/pealayer/issues/32), [PCController #372](https://github.com/atomicdeploy/PCController/issues/372), [#373](https://github.com/atomicdeploy/PCController/issues/373) |
-| Reproducible EN/FA screenshots | Tooling in review; publication blocked on visual acceptance | [Pealayer #33](https://github.com/ToghrolTP/pealayer/issues/33) |
+| Reproducible EN/FA screenshots | Dark disconnected EN/FA accepted; remaining states active | [Pealayer #33](https://github.com/ToghrolTP/pealayer/issues/33) |
 
 Do not infer completion from this Wiki. The linked pull request and issue are the
 live implementation record. Pealayer must never fill a missing device,

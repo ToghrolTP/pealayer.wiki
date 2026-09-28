@@ -68,7 +68,8 @@ mixed Persian/Latin labels, punctuation, and digits render correctly while
 stored configuration and protocol values remain logical Unicode. Do not reshape
 text twice or mutate authoritative names in the data model.
 
-Persian shaping and comprehensive UI translation remain under active acceptance
-in [Pealayer #28](https://github.com/ToghrolTP/pealayer/issues/28). The first FA
-capture showed separated/reversed letters, so no Persian screenshot should be
-published until a new packaged build passes visual review.
+The packaged dark-theme Persian surface now has accepted joined/RTL evidence in
+[Development, testing, and screenshots](Development-Testing-and-Screenshots).
+Broader light-theme, dialog, keyboard/focus, narrow-layout, dynamic-name, and Web
+UI coverage remains under active acceptance in
+[Pealayer #28](https://github.com/ToghrolTP/pealayer/issues/28).

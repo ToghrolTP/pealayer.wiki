@@ -53,9 +53,29 @@ readable fallback font, and translated application chrome. English/Persian,
 light/dark, loading, empty, pending, failed, recovered, E-STOP, drag/drop, and
 real connected-hardware states are separate acceptance surfaces.
 
-No screenshot is currently published from the new workflow: the first Windows
-captures failed isolation and Persian shaping review. Publication remains blocked
-by [issue #33](https://github.com/ToghrolTP/pealayer/issues/33).
+## Accepted Windows evidence
+
+These dark-theme images were captured from the packaged candidate at Pealayer
+commit `0bd2db074667b0688a941bb015dc42b0391327ce`. The updater selected the
+largest visible top-level window owned by the exact launched process and used
+`PrintWindow(PW_RENDERFULLCONTENT)`. The executable SHA-256 was
+`9c666b8b240383d77b2de011d91682cc1e67844191a6f13b67877265cfbe416e`.
+
+### English, dark
+
+![Pealayer English dark disconnected state](images/pealayer-en-dark.png)
+
+### Persian, dark and RTL
+
+![Pealayer Persian dark disconnected state](images/pealayer-fa-dark.png)
+
+The Persian capture shows joined application text, RTL layout, and mixed live
+Latin/numeric content (`PCController` and `127.0.0.1:8787`) without mutating
+the endpoint. Both images show the truthful disconnected/empty state and the
+E-STOP affordance. Light-theme, connected hardware, pending/error/recovered,
+drag/drop, and active E-STOP evidence remain open under
+[issue #33](https://github.com/ToghrolTP/pealayer/issues/33); those states must
+come from real runtime conditions, not fixtures.
 
 ## Review bookkeeping
 
